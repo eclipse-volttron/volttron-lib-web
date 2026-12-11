@@ -23,8 +23,8 @@
 # }}}
 
 import gevent
-import grequests
 import os
+import requests
 
 from typing import Optional
 
@@ -166,11 +166,11 @@ class PlatformWrapperWithWeb(PlatformWrapper):
                     times += 1
                     try:
                         if self.ssl_auth:
-                            resp = grequests.get(self.discovery_address,
+                            resp = requests.get(self.discovery_address,
                                                  verify=self.certsobj.cert_file(self.certsobj.root_ca_name)
-                                                 ).send().response
+                                                 )
                         else:
-                            resp = grequests.get(self.discovery_address).send().response
+                            resp = requests.get(self.discovery_address)
                         if resp.ok:
                             self.logit("Has discovery address for {}".format(self.discovery_address))
                             if self.requests_ca_bundle:
@@ -236,10 +236,10 @@ class WebAdminApi:
         # verify=self.certsobj.remote_cert_bundle_file())
 
         if self._wrapper.ssl_auth:
-            resp = grequests.post(url, data=data,
-                                  verify=self.certsobj.cert_file(self.certsobj.root_ca_name)).send().response
+            resp = requests.post(url, data=data,
+                                  verify=self.certsobj.cert_file(self.certsobj.root_ca_name))
         else:
-            resp = grequests.post(url, data=data, verify=False).send().response
+            resp = requests.post(url, data=data, verify=False)
         print(f"RESPONSE: {resp}")
         return resp
 
@@ -251,8 +251,8 @@ class WebAdminApi:
         # resp = requests.post(url, data=data,
         # verify=self.certsobj.remote_cert_bundle_file())
         if self._wrapper.ssl_auth:
-            resp = grequests.post(url, data=data,
-                                  verify=self.certsobj.cert_file(self.certsobj.root_ca_name)).send().response
+            resp = requests.post(url, data=data,
+                                  verify=self.certsobj.cert_file(self.certsobj.root_ca_name))
         else:
-            resp = grequests.post(url, data=data, verify=False).send().response
+            resp = requests.post(url, data=data, verify=False)
         return resp

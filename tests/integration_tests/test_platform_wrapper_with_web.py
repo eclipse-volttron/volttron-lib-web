@@ -23,8 +23,8 @@
 # }}}
 
 import gevent
-import grequests
 import pytest
+import requests
 import os
 import time
 
@@ -61,9 +61,7 @@ def test_can_create(messagebus, ssl_auth):
         p.startup_platform(vip_address=get_rand_tcp_address(), bind_web_address=http_address)
         assert p.is_running()
         assert p.dynamic_agent.vip.ping("").get(timeout=2)
-        result = grequests.get(http_address, verify=False).send()
-        assert result
-        response = result.response
+        response = requests.get(http_address, verify=False)
         assert response.ok
     finally:
         if p:
